@@ -52,6 +52,12 @@ class User extends Authenticatable
         return $this->hasMany(Cart::class);
     }
 
+    public function borrowings()
+    {
+        return $this->hasMany(Borrowing::class);
+    }
+
+
     public function orders()
     {
         return $this->hasMany(Order::class);
@@ -65,7 +71,7 @@ class User extends Authenticatable
     public function getAvatarAttribute($avatar)
     {
         if ($avatar) :
-            return asset('storage/avatars/'. $avatar);
+            return asset('storage/avatars/' . $avatar);
         else :
             return 'https://ui-avatars.com/api/?name=' . str_replace(' ', '+', $this->name) . '&background=4e73df&color=ffffff&size=50s';
         endif;

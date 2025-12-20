@@ -12,8 +12,9 @@
                         <!-- Cart -->
                         <a href="{{ route('customer.request') }}" class="relative group">
                             <div class="text-sm absolute -right-2 -top-3 bg-rose-500 rounded-full px-2 group-hover:bg-rose-700"
-                                style="background-color: #E6D8C7; cart-count">
-                                {{ Auth::user()->carts()->count() }}
+                                style="background-color: #000000; cart-count">
+                                {{ Auth::user()->borrowings()->count() }}
+                                {{-- {{ Auth::user()->requestItems()->where('status', 'pending')->count() }} --}}
                             </div>
 
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"

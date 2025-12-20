@@ -12,19 +12,22 @@ return new class extends Migration
      * @return void
      */
     public function up()
-{
-    Schema::create('borrowings', function (Blueprint $table) {
-        $table->id();
-        $table->unsignedBigInteger('product_id');
-        $table->unsignedBigInteger('user_id');
-        $table->integer('qty');
-        $table->text('notes')->nullable();
-        $table->string('request')->nullable();
-        $table->date('return_date')->nullable(); // tanggal kembali opsional
-        $table->string('status')->default('pending'); // pending, approved, returned
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('borrowings', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('product_id');
+            $table->unsignedBigInteger('user_id');
+            $table->integer('qty');
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
+            $table->text('notes')->nullable();
+            $table->string('request')->nullable();
+            $table->date('return_date')->nullable(); 
+            $table->dateTime('taken_at')->nullable();
+            $table->string('status')->default('pending'); 
+            $table->timestamps();
+        });
+    }
 
 
     /**

@@ -50,7 +50,7 @@
                                 {{-- Tanggal Pengambilan --}}
                                 <td>
                                     @if ($transaction->taken_at)
-                                        {{ $transaction->taken_at->format('d M Y H:i') }}
+                                        {{ $transaction->taken_at->format('d M Y') }}
                                     @else
                                         Belum Diambil
                                     @endif

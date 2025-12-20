@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="flex gap-4 mt-6">
-                    <a href="{{ route('product.index') }}"
+                    <a href="{{ route('customer.dashboard') }}"
                         class="bg-gray-300 px-4 py-2 rounded text-sm text-gray-700 hover:bg-gray-400 text-center w-1/2">
                         Batal
                     </a>

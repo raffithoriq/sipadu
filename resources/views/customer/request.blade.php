@@ -22,7 +22,10 @@
                                     <th class="px-4 py-3">Jumlah</th>
                                     <th class="px-4 py-3">Status</th>
                                     <th class="px-4 py-3">Catatan</th>
+                                    <th class="px-4 py-3">Tanggal Peminjaman</th>
+                                    <th class="px-4 py-3">Tanggal Pengembalian</th>
                                     <th class="px-4 py-3">Tanggal Pengajuan</th>
+                                    <th class="px-4 py-3">Tanggal Pengambilan</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -55,9 +58,20 @@
                                             {{ $borrowing->notes ?? '-' }}
                                         </td>
 
+                                        <td class="px-4 py-3 align-top text-gray-500">
+                                            {{ $borrowing->start_date ? $borrowing->start_date->format('d M Y') : '-' }}
+                                        </td>
+
+                                        <td class="px-4 py-3 align-top text-gray-500">
+                                            {{ $borrowing->end_date ? $borrowing->end_date->format('d M Y') : '-' }}
+                                        </td>
+
                                         {{-- Tanggal pengajuan --}}
                                         <td class="px-4 py-3 align-top text-gray-500">
                                             {{ $borrowing->created_at->format('d M Y H:i') }}
+                                        </td>
+                                        <td class="px-4 py-3 align-top text-gray-500">
+                                            {{ $borrowing->taken_at ? $borrowing->taken_at->format('d M Y') : '-' }}
                                         </td>
                                     </tr>
                                 @empty
